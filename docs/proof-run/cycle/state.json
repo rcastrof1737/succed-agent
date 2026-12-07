@@ -1,0 +1,52 @@
+{
+  "cycle_id": "s-101-2026-12-07",
+  "searcher_id": "s-101",
+  "as_of": "2026-12-07",
+  "auto": true,
+  "phases": [
+    {
+      "phase": "P1_ingest",
+      "rows_in_file": 17,
+      "rows": 16,
+      "duplicates_in_file_by_domain": [
+        "h-15"
+      ],
+      "already_known_by_domain": {}
+    },
+    {
+      "phase": "P2_screen",
+      "Pass": 10,
+      "Fail": 4,
+      "Flag": 2
+    },
+    {
+      "phase": "P3_match",
+      "introduce": 7,
+      "hold": 3,
+      "gated_out": 6
+    },
+    {
+      "phase": "P4_contacts",
+      "contacts": 7,
+      "channels": {
+        "email": 4,
+        "linkedin-only": 1,
+        "letter-only": 1,
+        "none": 1
+      },
+      "deliverability_gate_passed": true,
+      "projected_bounce_rate": 0.0
+    },
+    {
+      "phase": "P7_sequences",
+      "drafts_queued": 15,
+      "blocked": {
+        "no usable channel (wrong person, unverified email, no personal LinkedIn or address)": 1,
+        "copy failed checks": 1
+      },
+      "voice_profile": "s-101"
+    }
+  ],
+  "halted_at": "G4",
+  "halt_reason": "G4: drafts are pending human approval (`succed drafts`, `succed approve <id> --by <name>`). Nothing has been sent."
+}

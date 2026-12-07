@@ -8,3 +8,4 @@ __pycache__/
 data/private/
 data/inbox/
 .claude/settings.local.json
+runs/

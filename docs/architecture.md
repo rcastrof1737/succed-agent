@@ -32,6 +32,20 @@
 | `drafts` | Outbound artefacts and approval status (who, when, note) |
 | `decisions` | Partner decisions next to the model score (agreement tracking) |
 | `outcomes` | Labelled outcomes and features for calibration |
+| `contacts` | Owner contacts with the raw verifier verdict and the routed channel |
+| `screens` | Pass/Fail/Flag screen results with reasons |
+| `spend` | Per-cycle spend ledger checked against `config/budgets.yaml` |
+
+## Outreach cycle (v0.2)
+
+```
+G1 data rows ─► P1 ingest (dedupe by domain) ─► P2 screen (fit · acquired · institutional capital · owner)
+  ─► P3 score + match (screen-aware) ─► G2 contacts + verifications ─► P4 route + deliverability gate (G3.7)
+  ─► P5 copy checks in the searcher's voice (G3.5) ─► P6 rank before paid touches ─► P7 sequences as drafts
+  ─► G4 HALT: a named human approves each draft; postage is refused while the cap is 0
+```
+
+Each run writes `runs/cycle-<searcher>-<date>/`, containing `state.json`, one JSON file per phase, the approval and halt logs, and `summary.md`.
 
 Production: move to Postgres (for example Supabase, already used by the Lovable front end) with row-level security per investor. The table shapes stay the same.
 

@@ -1,0 +1,7 @@
+investor_id,name,typology,countries,sectors,ticket_min_usd_m,ticket_max_usd_m,search_fund_experience,relationship,stage
+i-01,Hypothetical Search Partners,search_fund_investor,US|ES|CL,,0.25,1.5,true,true,identified
+i-02,Andes Family Office (fictitious),family_office,CL|US,b2b_services,0.5,2.0,true,false,identified
+i-03,Iberia Angels (fictitious),hnwi,ES,,0.1,0.4,false,false,identified
+i-04,Growth Fund X (fictitious),pe_fund,US,software,10,40,false,false,identified
+i-05,Midwest Operators (fictitious),search_fund_investor,US,b2b_services|testing_inspection,0.3,1.0,true,false,identified
+i-06,Unknown Ticket FO (fictitious),family_office,US,,,,false,false,identified

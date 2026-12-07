@@ -54,6 +54,18 @@ class Thesis(BaseModel):
     text: str = ""
 
 
+# ---------------------------------------------------------------- helpers
+def normalize_domain(v: str) -> str:
+    """'https://www.Acme.com/about' -> 'acme.com' (the dedup and join key)."""
+    v = (v or "").strip().lower()
+    for prefix in ("https://", "http://"):
+        if v.startswith(prefix):
+            v = v[len(prefix):]
+    if v.startswith("www."):
+        v = v[4:]
+    return v.split("/")[0]
+
+
 # ---------------------------------------------------------------- company side
 class CompanyProfile(BaseModel):
     company_id: str
@@ -82,11 +94,28 @@ class CompanyProfile(BaseModel):
     improvement_levers: list[str] = Field(default_factory=list, description="e.g. sales, pricing, digital, ops, m&a")
     flags: dict[str, bool] = Field(default_factory=dict)
     evidence: dict[str, str] = Field(default_factory=dict, description="field -> page/quote in source docs")
+    # identity, size and ownership (v0.2 — see succed/screening.py)
+    domain: str = Field("", description="Company website domain; the dedup and join key")
+    founded_year: Optional[int] = None
+    employees: Optional[int] = None
+    ownership_type: str = Field("", description="founder-owned | family | private_unknown | pe_backed | vc_backed | public | subsidiary")
+    total_funding_usd_m: Optional[float] = None
+    investors: list[str] = Field(default_factory=list)
+    last_deal_type: str = Field("", description="e.g. acquisition, merger, series_a, debt, none")
+    acquired: Optional[bool] = None
+    parent_company: str = ""
+    ownership_verified: Optional[bool] = Field(
+        None, description="True only after a web/registry check confirmed an individual or family owner")
 
     @field_validator("country")
     @classmethod
     def _upper(cls, v: str) -> str:
         return v.upper()
+
+    @field_validator("domain")
+    @classmethod
+    def _norm_domain(cls, v: str) -> str:
+        return normalize_domain(v)
 
     def derived(self) -> dict[str, Any]:
         d = self.model_dump()
@@ -147,3 +176,27 @@ class PipelineEvent(BaseModel):
     on: date
     reason: str = ""
     entry_ev_ebitda: Optional[float] = None
+
+
+# ---------------------------------------------------------------- owner contacts (v0.2)
+class Contact(BaseModel):
+    """An owner/CEO contact for a company. Email verification comes from an external
+    verifier (e.g. Verifalia); Succed stores the verdict and enforces it, it never guesses one."""
+    contact_id: str
+    company_id: str
+    first_name: str
+    last_name: str = ""
+    title: str = ""
+    email: str = ""
+    linkedin_url: str = ""
+    location_country: str = ""
+    source: str = Field("manual", description="provider:<name> | web | manual")
+    email_verification: str = Field("", description="Raw verifier verdict, e.g. Deliverable, ServerIsCatchAll, MailboxValidationTimeout, Undeliverable")
+    recommended_channel: str = Field("", description="'' (decide from checks) | email | linkedin-only | letter-only")
+    mailing_address: str = ""
+    notes: str = ""
+
+    @field_validator("location_country")
+    @classmethod
+    def _upper_country(cls, v: str) -> str:
+        return v.upper()

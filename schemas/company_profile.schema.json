@@ -226,6 +226,97 @@
       "description": "field -> page/quote in source docs",
       "title": "Evidence",
       "type": "object"
+    },
+    "domain": {
+      "default": "",
+      "description": "Company website domain; the dedup and join key",
+      "title": "Domain",
+      "type": "string"
+    },
+    "founded_year": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Founded Year"
+    },
+    "employees": {
+      "anyOf": [
+        {
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Employees"
+    },
+    "ownership_type": {
+      "default": "",
+      "description": "founder-owned | family | private_unknown | pe_backed | vc_backed | public | subsidiary",
+      "title": "Ownership Type",
+      "type": "string"
+    },
+    "total_funding_usd_m": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Total Funding Usd M"
+    },
+    "investors": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Investors",
+      "type": "array"
+    },
+    "last_deal_type": {
+      "default": "",
+      "description": "e.g. acquisition, merger, series_a, debt, none",
+      "title": "Last Deal Type",
+      "type": "string"
+    },
+    "acquired": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Acquired"
+    },
+    "parent_company": {
+      "default": "",
+      "title": "Parent Company",
+      "type": "string"
+    },
+    "ownership_verified": {
+      "anyOf": [
+        {
+          "type": "boolean"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "description": "True only after a web/registry check confirmed an individual or family owner",
+      "title": "Ownership Verified"
     }
   },
   "required": [

@@ -13,11 +13,14 @@ You (Claude) are the reasoning layer. The `succed` MCP server is the determinist
 | Layer | Subagent | Deterministic tools (MCP `succed`) |
 |---|---|---|
 | 0. Searcher selection | `searcher-evaluator` | `score_searcher`, `save_thesis`, `size_thesis`, `record_partner_decision` |
-| 1. Origination | `origination-agent` | `import_companies`, `upsert_company`, `create_draft(owner_outreach)` |
-| 2. Screening | `screening-agent` | `upsert_company`, `score_company`, `score_all_companies` |
-| 3. Matching | `matching-agent` | `match` |
-| 4. Diligence and execution | `diligence-agent` | `draft_loi`, `draft_ic_memo`, `create_draft`, `advance_pipeline` |
+| 1. Origination | `origination-agent` | `import_companies`, `upsert_company`, `screen_company`, `add_contacts`, `check_contacts` |
+| 1b. Outreach | `outreach-writer` | `save_voice_profile`, `validate_copy`, `queue_sequence` |
+| 2. Screening | `screening-agent` | `upsert_company`, `score_company`, `screen_company`, `economic_ebitda`, `benchmark_multiple` |
+| 3. Matching | `matching-agent` | `match` (screen-aware) |
+| 4. Diligence and execution | `diligence-agent` | `diligence_checklist`, `deal_returns`, `debt_capacity`, `draft_loi`, `draft_ic_memo`, `advance_pipeline` |
+| 4b. Syndicate | `syndicate-agent` | `investor_shortlist`, `deal_returns` |
 | 5. Learning loop | `learning-agent` | `scorecard`, `record_outcome`, `calibrate`, `returns_levers` |
+| Orchestration | main session | `run_cycle` (gated; always halts before sending) |
 
 ## Non-negotiable rules
 
@@ -30,6 +33,10 @@ You (Claude) are the reasoning layer. The `succed` MCP server is the determinist
 7. **Scores are decision support.** Partners decide. When a partner disagrees, record it with `record_partner_decision` and a written reason.
 8. **Data sources.** Prefer licensed data and official registries. Respect website terms; do not scrape behind logins.
 9. **Not legal or investment advice.** LOI and memo outputs are drafts for counsel and the investment committee.
+10. **Ownership must be verified.** `private_unknown` is not founder-owned. A company is not introduced until a web or registry check sets `ownership_verified`.
+11. **The deliverability gate is final.** Never email an address whose verifier verdict is undeliverable, unconfirmed (timeout) or missing. Never add a bypass.
+12. **Spend caps are hard.** `config/budgets.yaml` caps paid rows, contact lookups, verifications and postage (`letters_live_usd` ships at 0). Raise them only on a person's instruction.
+13. **Price on economic EBITDA.** Every seller add-back is accepted, rejected or partially accepted with a reason; the base case exits at the entry multiple.
 
 ## Conventions
 
@@ -44,3 +51,6 @@ You (Claude) are the reasoning layer. The `succed` MCP server is the determinist
 - `/evaluate-searcher <files>`, `/build-thesis <searcher>`, `/screen-company <file>`, `/match <searcher>`
 - `/draft-outreach <searcher> <company>`, `/draft-loi <company>`, `/ic-memo <searcher> <company>`
 - `/pilot-scorecard [investor]`, `/calibrate`, `/returns`
+- `/run-cycle`, `/find-contacts`, `/setup-voice`, `/write-outreach`, `/rank-outreach`, `/ideate-niches`
+- `/economic-ebitda`, `/deal-returns`, `/debt-capacity`, `/dd-checklist`, `/investor-shortlist`
+- Third-party methods and data are credited in `THIRD_PARTY_NOTICES.md`.

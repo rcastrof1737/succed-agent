@@ -1,0 +1,14 @@
+{
+  "entry_ebitda_usd_m": 2.8,
+  "entry_multiple": 6.0,
+  "ebitda_growth": 0.07,
+  "hold_years": 5,
+  "senior_debt_x": 2.5,
+  "seller_note_x": 0.5,
+  "senior_rate": 0.105,
+  "seller_rate": 0.06,
+  "fcf_conversion": 0.65,
+  "fees_pct_ev": 0.03,
+  "covenant_max_leverage": 3.5,
+  "target_irr": 0.25
+}

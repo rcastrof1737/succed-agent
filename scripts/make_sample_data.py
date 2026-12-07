@@ -48,6 +48,13 @@ for i, n in enumerate(names):
         "flag_heavily_regulated": "true" if sec == "healthcare_services" else "",
         "flag_distressed": "true" if i == 13 else "",
         "flag_owner_holds_all_relationships": "true" if i % 11 == 5 else "",
+        # v0.2 ownership fields: most demo companies have had the ownership check done
+        "domain": f"proyecto-{n.lower().replace('í','i').replace('é','e').replace('ó','o').replace('ú','u')}.example.com",
+        "founded_year": random.choice([1982, 1991, 1998, 2004, 2009, 2015]),
+        "employees": random.choice([18, 35, 60, 90, 140, 220]),
+        "ownership_type": "founder-owned",
+        "ownership_verified": "true" if i % 9 != 4 else "",
+        "investors": "demo-growth-fund" if i == 21 else "",
     }
     rows.append(r)
 with open(OUT / "companies.csv", "w", newline="", encoding="utf-8") as f:

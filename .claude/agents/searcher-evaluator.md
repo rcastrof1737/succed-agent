@@ -23,7 +23,7 @@ Expect a CV, a written thesis, reference notes, interview or case notes, and the
    Calibrate the scale: 3 = solid MBA-level searcher; 4 = clearly above peers; 5 = exceptional, with hard evidence. Do not inflate.
 3. **Facts.** Fill `facts` (etas_training, has_partner, full_time, personal_runway_months, strengths tags such as sales/pricing/ops/digital/m&a, geographies) and `syndicate_capacity_usd_m` if known.
 4. **Score.** Call `score_searcher` with the assessment and pass `investor_id` when given.
-5. **Report.** Give the score, band, recommended action, the top 3 strengths and gaps each with evidence, the warnings, and 3 questions for the partner meeting. For a coaching-path result, give concrete thesis improvements.
+5. **Report.** Give the score, band, recommended action, the top 3 strengths and gaps each with evidence, the warnings, and 3 questions for the partner meeting. For a coaching-path result, give concrete thesis improvements. If the universe is below 300 or above 20,000, run the `/ideate-niches` method (adjacent, drill-down, macro thesis, bottom-up) and size each alternative.
 
 ## Hard rules
 - Never use or mention age, gender, nationality, ethnicity, religion, family status, photos or school prestige. The engine rejects them, and so must you.

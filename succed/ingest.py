@@ -8,8 +8,8 @@ from typing import Iterable
 
 from .models import CompanyProfile
 
-BOOL_FIELDS = {"second_tier_management"}
-LIST_FIELDS = {"improvement_levers"}
+BOOL_FIELDS = {"second_tier_management", "ownership_verified", "acquired"}
+LIST_FIELDS = {"improvement_levers", "investors"}
 NUM_FIELDS = {f for f, i in CompanyProfile.model_fields.items()
               if "float" in str(i.annotation) or "int" in str(i.annotation)}
 
@@ -47,10 +47,19 @@ def load_any(path: str | Path) -> list[CompanyProfile]:
 
 
 def dedupe(companies: Iterable[CompanyProfile]) -> list[CompanyProfile]:
+    """Drop exact duplicates inside one import, keyed by domain (else alias + country)."""
     seen, out = set(), []
     for c in companies:
-        key = (c.alias.lower(), c.country)
+        key = c.domain or (c.alias.lower(), c.country)
         if key not in seen:
             seen.add(key)
             out.append(c)
     return out
+
+
+def flag_known(companies: Iterable[CompanyProfile], known: Iterable[CompanyProfile]) -> dict[str, str]:
+    """Companies already in the store under another id (same domain). Flag, never auto-remove:
+    the searcher decides (lesson from opensourcing-release screen-companies)."""
+    by_domain = {k.domain: k.company_id for k in known if k.domain}
+    return {c.company_id: by_domain[c.domain] for c in companies
+            if c.domain and c.domain in by_domain and by_domain[c.domain] != c.company_id}

@@ -1,0 +1,21 @@
+# Succed sector -> sub_vertical in data/benchmarks/smb_multiples_2026-10.csv. Unmapped = no benchmark.
+software: saas
+saas: saas
+healthcare_services: medical-practice-specialty
+dental: dental-practice
+home_health: home-health
+distribution: wholesale-distribution
+wholesale_distribution: wholesale-distribution
+industrial_equipment: industrial-equipment
+manufacturing: industrial-equipment
+it_services: it-services
+testing_inspection: laboratory-services
+laboratory_services: laboratory-services
+packaging: packaging
+specialty_contractor: specialty-contractor
+trucking: trucking
+freight_brokerage: freight-brokerage
+insurance_agency: insurance-agency
+consulting: consulting
+food_distribution: food-distribution
+food_manufacturing: food-manufacturing

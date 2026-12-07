@@ -1,0 +1,57 @@
+{
+  "description": "What the outreach-writer agent produces per contact.",
+  "properties": {
+    "contact_id": {
+      "title": "Contact Id",
+      "type": "string"
+    },
+    "company_id": {
+      "title": "Company Id",
+      "type": "string"
+    },
+    "language": {
+      "default": "es",
+      "title": "Language",
+      "type": "string"
+    },
+    "email1_subject": {
+      "default": "",
+      "title": "Email1 Subject",
+      "type": "string"
+    },
+    "email1_body": {
+      "default": "",
+      "title": "Email1 Body",
+      "type": "string"
+    },
+    "linkedin_note": {
+      "default": "",
+      "title": "Linkedin Note",
+      "type": "string"
+    },
+    "sign_off": {
+      "default": "",
+      "description": "One-to-two sentence recognition line used in a later email, never in Email 1",
+      "title": "Sign Off",
+      "type": "string"
+    },
+    "letter_hook": {
+      "default": "",
+      "description": "Per-company paragraph for a physical letter, if letters are used",
+      "title": "Letter Hook",
+      "type": "string"
+    },
+    "voice_profile": {
+      "default": "",
+      "description": "Which profile wrote it: searcher id, or 'neutral-default'",
+      "title": "Voice Profile",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contact_id",
+    "company_id"
+  ],
+  "title": "OutreachCopy",
+  "type": "object"
+}

@@ -54,7 +54,9 @@ def operator_match(s: SearcherAssessment, co: CompanyProfile) -> tuple[float, st
 
 def score_fit(searcher: SearcherAssessment, searcher_score: ScoreResult, thesis: Thesis,
               company: CompanyProfile, company_score: ScoreResult,
-              semantic_similarity: Optional[float] = None, cfg_name: str = CFG_NAME) -> ScoreResult:
+              semantic_similarity: Optional[float] = None, cfg_name: str = CFG_NAME,
+              screen_block: Optional[str] = None, screen_failed: bool = False) -> ScoreResult:
+    """screen_block/screen_failed come from succed.screening (ownership, acquisition, institutional capital)."""
     cfg = config.load(cfg_name)
     g = cfg["gate"]
     c_for_gate = company_score.score
@@ -68,6 +70,8 @@ def score_fit(searcher: SearcherAssessment, searcher_score: ScoreResult, thesis:
                          (" (lower bound, low confidence)" if c_for_gate != company_score.score else ""))
     if company_score.route:
         gate_fail.append(f"Company routed to {company_score.route}")
+    if screen_failed:
+        gate_fail.append(f"Screen: {screen_block}")
 
     w = cfg["components"]
     tm, tnotes = thesis_match(thesis, company)
@@ -101,6 +105,8 @@ def score_fit(searcher: SearcherAssessment, searcher_score: ScoreResult, thesis:
     if intro.get("require_thesis_geography") and thesis.geographies and \
             company.country not in {g.upper() for g in thesis.geographies}:
         holds.append(f"{company.country} outside thesis geographies")
+    if screen_block and not screen_failed:
+        holds.append(f"Screen: {screen_block}")
     introduce = passed and not holds
     return ScoreResult(
         subject_id=f"{searcher.searcher_id}::{company.company_id}", kind="fit",

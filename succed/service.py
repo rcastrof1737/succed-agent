@@ -5,13 +5,15 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Optional
 
-from . import calibration, documents, ingest, outreach, pipeline, returns, thesis as thesis_mod
+from . import calibration, documents, ingest, outreach, pipeline, returns, screening, thesis as thesis_mod
 from .models import CompanyProfile, SearcherAssessment, Thesis
 from .scoring import rank_matches, score_company, score_fit, score_searcher
 from .store import Store
 
 
-class Service:
+class _CoreService:
+    """v0.1 layers: searcher selection, origination, screening, matching, execution, learning."""
+
     def __init__(self, db: Optional[str | Path] = None):
         self.store = Store(db) if db else Store()
 
@@ -79,7 +81,11 @@ class Service:
         results = []
         for c in self.store.companies():
             cs = self.store.latest_score(c.company_id, "company") or score_company(c)
-            f = score_fit(s, ss, th, c, cs, (similarities or {}).get(c.company_id))
+            scr = screening.screen(c, th, self.store.contacts(c.company_id))
+            self.store.save_screen(c.company_id, scr.status, scr.model_dump_json())
+            block = screening.blocks_introduction(scr)
+            f = score_fit(s, ss, th, c, cs, (similarities or {}).get(c.company_id),
+                          screen_block=block, screen_failed=scr.status == screening.FAIL)
             self.store.save_score(f)
             results.append(f)
         ranked = rank_matches(results)
@@ -88,7 +94,7 @@ class Service:
             "searcher_id": searcher_id, "searcher_score": ss.score,
             "introduce": [{"company_id": r.subject_id.split("::")[1], "fit": r.score,
                            "reasons": r.reasons} for r in ranked[:top_n]],
-            "hold": [r.subject_id.split("::")[1] for r in results if r.band == "hold"],
+            "hold": [{"company_id": r.subject_id.split("::")[1], "why": r.warnings} for r in results if r.band == "hold"],
             "gated_out_count": len(gated),
         }
 
@@ -145,3 +151,104 @@ class Service:
     def returns_levers(self, base: Optional[dict] = None, target: Optional[dict] = None) -> list[dict]:
         b = returns.case_from_dict(base or {})
         return returns.lever_table(b, target or returns.SUCCED_TARGET)
+
+
+# ============================================================ v0.2 additions
+from . import (benchmarks as _bench, debt_capacity as _debt, deal_model as _deal, deliverability as _deliv,  # noqa: E402
+               diligence as _dd, investors as _inv, outreach_rank as _rank, qoe as _qoe, sequence as _seq,
+               voice as _voice)
+from .copy_check import OutreachCopy as _Copy, check as _check_copy  # noqa: E402
+from .models import Contact as _Contact  # noqa: E402
+
+
+class _OutreachFinanceMixin:
+    """v0.2: outreach discipline (screen, contacts, deliverability, voice, sequences, cycle) and deal finance
+    (economic EBITDA, deal returns, debt capacity, benchmarks, diligence, co-investors)."""
+
+    def screen_company(self, company_id: str) -> dict:
+        c = self.store.company(company_id)
+        if not c:
+            return {"error": "company not found"}
+        r = screening.screen(c, None, self.store.contacts(company_id))
+        self.store.save_screen(company_id, r.status, r.model_dump_json())
+        return r.model_dump()
+
+    def add_contacts(self, contacts: list[dict]) -> dict:
+        for raw in contacts:
+            self.store.upsert_contact(_Contact.model_validate(raw))
+        return {"ok": True, "added": len(contacts)}
+
+    def check_contacts(self, company_ids: Optional[list[str]] = None, strict: bool = False) -> dict:
+        cos = {c.company_id: c for c in self.store.companies()}
+        cts = [ct for ct in self.store.contacts() if not company_ids or ct.company_id in company_ids]
+        routed, reports = _deliv.route_contacts(cts, cos)
+        for ct in routed:
+            self.store.upsert_contact(ct)
+        return {"reports": reports, "gate": _deliv.gate(routed, strict=strict)}
+
+    def save_voice_profile(self, searcher_id: str, profile_md: str) -> dict:
+        return _voice.save(searcher_id, profile_md)
+
+    def validate_copy(self, copy: dict, searcher_id: str = "") -> dict:
+        cp = _Copy.model_validate(copy)
+        ct = next((c for c in self.store.contacts() if c.contact_id == cp.contact_id), None)
+        co = self.store.company(cp.company_id)
+        wr = _voice.word_range(_voice.load(searcher_id)[0]) if searcher_id else None
+        return _check_copy(cp, (ct.recommended_channel if ct else "") or "email", co.country if co else "", wr)
+
+    def queue_sequence(self, searcher_id: str, contact_id: str, copy: dict, letter: bool = False) -> dict:
+        ct = next((c for c in self.store.contacts() if c.contact_id == contact_id), None)
+        if not ct:
+            return {"error": "contact not found"}
+        if not ct.recommended_channel:
+            return {"error": "run check_contacts first: the channel comes from the deliverability checks"}
+        if ct.recommended_channel == "email" and not _deliv.gate([ct])["passed"]:
+            return {"error": "deliverability gate failed for this contact"}
+        co = self.store.company(ct.company_id)
+        wr = _voice.word_range(_voice.load(searcher_id)[0])
+        seq = _seq.plan(ct, _Copy.model_validate(copy), co.alias, co.country, letter, wr)
+        if seq["blocked"]:
+            return seq
+        seq["draft_ids"] = _seq.queue(self.store, searcher_id, ct, seq)
+        return seq
+
+    def rank_outreach(self, company_ids: list[str]) -> dict:
+        cos = [c for c in self.store.companies() if c.company_id in company_ids]
+        scr = {c.company_id: screening.screen(c, None, self.store.contacts(c.company_id)) for c in cos}
+        return _rank.rank(cos, scr)
+
+    def economic_ebitda(self, reported_ebitda: float, add_backs: list[dict],
+                        operator_salary_usd_m: Optional[float] = None) -> dict:
+        return _qoe.bridge(reported_ebitda, [_qoe.AddBack.model_validate(a) for a in add_backs], operator_salary_usd_m)
+
+    def deal_returns(self, deal: dict, entries: Optional[list[float]] = None, exits: Optional[list[float]] = None) -> dict:
+        d = _deal.Deal(**deal)
+        base = d.entry_multiple
+        entries = entries or [round(base - 1, 1), base, round(base + 1, 1)]
+        exits = exits or [round(base - 1, 1), base, round(base + 1, 1)]
+        return {"base": _deal.run(d), "scenarios": _deal.scenarios(d), "sensitivity": _deal.sensitivity(d, entries, exits),
+                "bid_ceiling_multiple": _deal.bid_ceiling(d), "target_irr": d.target_irr}
+
+    def debt_capacity(self, **kw) -> dict:
+        return _debt.capacity(**kw)
+
+    def benchmark_multiple(self, sector: str, ev_usd_m: float, entry_multiple: float) -> dict:
+        return _bench.position(sector, ev_usd_m, entry_multiple)
+
+    def diligence_checklist(self, sector: str) -> list[dict]:
+        return _dd.checklist(sector)
+
+    def investor_shortlist(self, path: str, brief: dict, top: int = 20) -> dict:
+        return _inv.shortlist(_inv.load_csv(path), _inv.Brief.model_validate(brief), top)
+
+    def run_cycle(self, searcher_id: str, companies_path: Optional[str] = None, contacts_path: Optional[str] = None,
+                  copy_path: Optional[str] = None, as_of: Optional[str] = None, auto: bool = False,
+                  approvals: Optional[dict] = None, letters_for: Optional[list[str]] = None) -> dict:
+        from .cycle import Cycle
+        r = Cycle(self, searcher_id, as_of, auto, approvals).run(companies_path, contacts_path, copy_path, letters_for)
+        return {"state": r["state"], "dir": r["dir"]}
+
+
+
+class Service(_CoreService, _OutreachFinanceMixin):
+    """Shared by the MCP server, the CLI and the cycle runner. Returns JSON-able dicts."""

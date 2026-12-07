@@ -1,0 +1,18 @@
+# Outreach priority: rank contacts before paying for an expensive touch (a physical letter).
+# Formula adapted from the letter-rank skill in nicogoldberg1-rgb/opensourcing-release (MIT),
+# re-based on EBITDA because Succed's buy-box is EBITDA/EV driven. All values are HYPOTHESES.
+version: rank-v1.0
+ebitda_usd_m: {floor: 1.0, peak: 3.0, ceiling: 8.0}     # triangular fit; 0 outside floor..ceiling
+unknown_fit: 0.3                                        # unknown is moderate, never zero
+employee_bands:                                         # [max_employees, weight]
+  - [10, 0.3]
+  - [50, 0.8]
+  - [200, 1.0]
+  - [500, 0.5]
+  - [100000, 0.1]
+weights: {ebitda: 0.6, employees: 0.25}
+vintage_bonus: [[1995, 0.10], [2005, 0.06], [2012, 0.03]]   # founded on/before year -> bonus
+transition_bonus: 0.05          # owner open to a 6+ month transition or 60+ (company transition signal)
+efficiency_bonus_max: 0.05
+revenue_per_employee_kusd: {low: 60, high: 150}            # services run leaner than software; tune per niche
+tier_gap: 0.10                  # a gap this large between consecutive scores marks a tier break

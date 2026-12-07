@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Iterator, Optional
 
 from .clock import utcnow
-from .models import CompanyProfile, PipelineEvent, ScoreResult, SearcherAssessment, Thesis
+from .models import CompanyProfile, Contact, PipelineEvent, ScoreResult, SearcherAssessment, Thesis
 
 DEFAULT_DB = Path(os.environ.get("SUCCED_DB", Path(__file__).resolve().parent.parent / "data" / "succed.db"))
 
@@ -34,7 +34,19 @@ CREATE TABLE IF NOT EXISTS drafts (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TE
 CREATE TABLE IF NOT EXISTS decisions (rowid INTEGER PRIMARY KEY AUTOINCREMENT, subject_id TEXT, kind TEXT,
                                    decision TEXT, by_whom TEXT, reason TEXT, model_score REAL, at TEXT);
 CREATE TABLE IF NOT EXISTS outcomes (subject_id TEXT, kind TEXT, outcome INTEGER, features JSON, recorded_at TEXT);
+CREATE TABLE IF NOT EXISTS contacts (id TEXT PRIMARY KEY, company_id TEXT, body JSON, updated_at TEXT);
+CREATE TABLE IF NOT EXISTS screens (rowid INTEGER PRIMARY KEY AUTOINCREMENT, company_id TEXT, status TEXT,
+                                    result JSON, screened_at TEXT);
+CREATE TABLE IF NOT EXISTS spend (rowid INTEGER PRIMARY KEY AUTOINCREMENT, cycle_id TEXT, resource TEXT,
+                                  amount REAL, at TEXT);
 """
+
+# Columns added after v0.1. Applied idempotently to existing databases.
+MIGRATIONS = [
+    "ALTER TABLE drafts ADD COLUMN contact_id TEXT DEFAULT ''",
+    "ALTER TABLE drafts ADD COLUMN channel TEXT DEFAULT ''",
+    "ALTER TABLE drafts ADD COLUMN send_day INTEGER",
+]
 
 
 def _now() -> str:
@@ -47,6 +59,10 @@ class Store:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.conn() as c:
             c.executescript(SCHEMA)
+            cols = {r["name"] for r in c.execute("PRAGMA table_info(drafts)")}
+            for m in MIGRATIONS:
+                if m.split("ADD COLUMN ")[1].split()[0] not in cols:
+                    c.execute(m)
 
     @contextmanager
     def conn(self) -> Iterator[sqlite3.Connection]:
@@ -152,3 +168,36 @@ class Store:
     def decisions(self) -> list[dict[str, Any]]:
         with self.conn() as c:
             return [dict(r) for r in c.execute("SELECT * FROM decisions ORDER BY rowid")]
+
+    # ------------------------------------------------------------ v0.2: contacts, screens, spend
+    def upsert_contact(self, ct: Contact) -> None:
+        with self.conn() as c:
+            c.execute("INSERT OR REPLACE INTO contacts VALUES (?,?,?,?)",
+                      (ct.contact_id, ct.company_id, ct.model_dump_json(), _now()))
+
+    def contacts(self, company_id: Optional[str] = None) -> list[Contact]:
+        q, args = "SELECT body FROM contacts", ()
+        if company_id:
+            q, args = q + " WHERE company_id=?", (company_id,)
+        with self.conn() as c:
+            return [Contact.model_validate_json(r["body"]) for r in c.execute(q, args)]
+
+    def save_screen(self, company_id: str, status: str, result_json: str) -> None:
+        with self.conn() as c:
+            c.execute("INSERT INTO screens (company_id,status,result,screened_at) VALUES (?,?,?,?)",
+                      (company_id, status, result_json, _now()))
+
+    def latest_screen(self, company_id: str) -> Optional[dict]:
+        with self.conn() as c:
+            r = c.execute("SELECT result FROM screens WHERE company_id=? ORDER BY rowid DESC LIMIT 1",
+                          (company_id,)).fetchone()
+        return json.loads(r["result"]) if r else None
+
+    def record_spend(self, cycle_id: str, resource: str, amount: float) -> None:
+        with self.conn() as c:
+            c.execute("INSERT INTO spend (cycle_id,resource,amount,at) VALUES (?,?,?,?)", (cycle_id, resource, amount, _now()))
+
+    def spent(self, cycle_id: str, resource: str) -> float:
+        with self.conn() as c:
+            return float(c.execute("SELECT COALESCE(SUM(amount),0) FROM spend WHERE cycle_id=? AND resource=?",
+                                   (cycle_id, resource)).fetchone()[0])

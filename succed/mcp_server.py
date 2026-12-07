@@ -164,6 +164,114 @@ def returns_levers(base: Optional[dict[str, Any]] = None, target: Optional[dict[
     return svc().returns_levers(base, target)
 
 
+# ----------------------------------------------------------------- v0.2: outreach discipline + deal finance
+@mcp.tool()
+def screen_company(company_id: str) -> dict:
+    """Pass/Fail/Flag screen: business fit, not acquired, no institutional capital, owner findable.
+    'private_unknown' is never founder-owned; unverified ownership holds the match until checked."""
+    return svc().screen_company(company_id)
+
+
+@mcp.tool()
+def add_contacts(contacts: list[dict[str, Any]]) -> dict:
+    """Store owner contacts {contact_id, company_id, first_name, last_name, title, email, linkedin_url,
+    location_country, source, email_verification (raw verifier verdict), mailing_address}. Never guess emails."""
+    return svc().add_contacts(contacts)
+
+
+@mcp.tool()
+def check_contacts(company_ids: Optional[list[str]] = None, strict: bool = False) -> dict:
+    """Title / LinkedIn / geography checks, channel routing, and the deterministic deliverability gate
+    (undeliverable, unconfirmed or unverified addresses never get email; projected bounce <= 5%)."""
+    return svc().check_contacts(company_ids, strict)
+
+
+@mcp.tool()
+def save_voice_profile(searcher_id: str, profile_md: str) -> dict:
+    """Store a searcher's voice profile (patterns only, never raw emails or invented identity)."""
+    return svc().save_voice_profile(searcher_id, profile_md)
+
+
+@mcp.tool()
+def validate_copy(copy: dict[str, Any], searcher_id: str = "") -> dict:
+    """Structural checks on outreach copy: placeholders, length vs voice range, LinkedIn <= 300 chars,
+    sign-off not in Email 1, no false 'I emailed you', prohibited claims, machine-sounding filler, opt-out line."""
+    return svc().validate_copy(copy, searcher_id)
+
+
+@mcp.tool()
+def queue_sequence(searcher_id: str, contact_id: str, copy: dict[str, Any], letter: bool = False) -> dict:
+    """Plan the multi-touch sequence (Email D0, LinkedIn D1, follow-ups D7/D14, optional letter) and queue every
+    step as a draft pending HUMAN approval. Requires check_contacts first. Nothing is sent."""
+    return svc().queue_sequence(searcher_id, contact_id, copy, letter)
+
+
+@mcp.tool()
+def rank_outreach(company_ids: list[str]) -> dict:
+    """Rank companies before an expensive touch (letters). Unknown data = 0.3, never 0. Suggests cutoffs only."""
+    return svc().rank_outreach(company_ids)
+
+
+@mcp.tool()
+def economic_ebitda(reported_ebitda: float, add_backs: list[dict[str, Any]],
+                    operator_salary_usd_m: Optional[float] = None) -> dict:
+    """Reported -> seller-adjusted -> economic EBITDA. Each add-back {label, amount_usd_m, category, decision?,
+    evidence}. Suspect categories are rejected by default; unevidenced ones count 50%."""
+    return svc().economic_ebitda(reported_ebitda, add_backs, operator_salary_usd_m)
+
+
+@mcp.tool()
+def deal_returns(deal: dict[str, Any], entries: Optional[list[float]] = None, exits: Optional[list[float]] = None) -> dict:
+    """Deal-level LBO: sources & uses, yearly deleveraging, attribution, covenant headroom, bear/base/bull,
+    entry x exit sensitivity and bid ceiling. deal = {entry_ebitda_usd_m, entry_multiple, ...assumptions}."""
+    return svc().deal_returns(deal, entries, exits)
+
+
+@mcp.tool()
+def debt_capacity(ebitda_usd_m: float, operator_salary_usd_m: float, maintenance_capex_usd_m: float,
+                  add_backs_usd_m: float = 0.0, deductions_usd_m: float = 0.0, bank_share: float = 0.70,
+                  bank_rate: float = 0.105, bank_years: float = 10, seller_note_share: float = 0.10,
+                  seller_rate: float = 0.06, seller_years: float = 5, seller_note_full_standby: bool = False,
+                  dscr_target: float = 1.25, asking_price_usd_m: Optional[float] = None, country: str = "US",
+                  sba_eligibility_confirmed: bool = False) -> dict:
+    """Lender view: cash available for debt, supported price, coverage at the ask; SBA 7(a) checks for US deals only."""
+    return svc().debt_capacity(ebitda_usd_m=ebitda_usd_m, operator_salary_usd_m=operator_salary_usd_m,
+                               maintenance_capex_usd_m=maintenance_capex_usd_m, add_backs_usd_m=add_backs_usd_m,
+                               deductions_usd_m=deductions_usd_m, bank_share=bank_share, bank_rate=bank_rate,
+                               bank_years=bank_years, seller_note_share=seller_note_share, seller_rate=seller_rate,
+                               seller_years=seller_years, seller_note_full_standby=seller_note_full_standby,
+                               dscr_target=dscr_target, asking_price_usd_m=asking_price_usd_m, country=country,
+                               sba_eligibility_confirmed=sba_eligibility_confirmed)
+
+
+@mcp.tool()
+def benchmark_multiple(sector: str, ev_usd_m: float, entry_multiple: float) -> dict:
+    """Place an entry EV/EBITDA against disclosed SMB deal multiples (median, p25-p75, n>=10). Never imputes."""
+    return svc().benchmark_multiple(sector, ev_usd_m, entry_multiple)
+
+
+@mcp.tool()
+def diligence_checklist(sector: str) -> list:
+    """Search-fund diligence checklist by workstream with P0/P1 priorities and sector add-ons."""
+    return svc().diligence_checklist(sector)
+
+
+@mcp.tool()
+def investor_shortlist(path: str, brief: dict[str, Any], top: int = 20) -> dict:
+    """Score co-investors (CSV) for a searcher's equity gap: brief = {sector, country, equity_gap_usd_m, typologies}."""
+    return svc().investor_shortlist(path, brief, top)
+
+
+@mcp.tool()
+def run_cycle(searcher_id: str, companies_path: Optional[str] = None, contacts_path: Optional[str] = None,
+              copy_path: Optional[str] = None, as_of: Optional[str] = None, auto: bool = False,
+              letters_for: Optional[list[str]] = None) -> dict:
+    """One gated outreach cycle: ingest -> screen -> match -> contacts + deliverability gate -> copy checks ->
+    rank -> sequences queued as drafts. auto=True approves spend gates only within budget caps. Always halts
+    before sending (G4). Writes runs/cycle-<searcher>-<date>/ with a funnel summary."""
+    return svc().run_cycle(searcher_id, companies_path, contacts_path, copy_path, as_of, auto, None, letters_for)
+
+
 def main() -> None:
     mcp.run()
 

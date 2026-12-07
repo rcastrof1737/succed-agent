@@ -1,0 +1,103 @@
+{
+  "reports": [
+    {
+      "contact_id": "k-01",
+      "company_id": "h-01",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "personal",
+      "verification": "deliverable",
+      "recommended_channel": "email",
+      "issues": [],
+      "warnings": [],
+      "usable": true
+    },
+    {
+      "contact_id": "k-02",
+      "company_id": "h-02",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "personal",
+      "verification": "catchall",
+      "recommended_channel": "email",
+      "issues": [],
+      "warnings": [],
+      "usable": true
+    },
+    {
+      "contact_id": "k-03",
+      "company_id": "h-03",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "personal",
+      "verification": "unconfirmed",
+      "recommended_channel": "linkedin-only",
+      "issues": [],
+      "warnings": [],
+      "usable": true
+    },
+    {
+      "contact_id": "k-04",
+      "company_id": "h-04",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "missing",
+      "verification": "undeliverable",
+      "recommended_channel": "letter-only",
+      "issues": [],
+      "warnings": [],
+      "usable": true
+    },
+    {
+      "contact_id": "k-12",
+      "company_id": "h-12",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "company_page",
+      "verification": "deliverable",
+      "recommended_channel": "none",
+      "issues": [
+        "GEOGRAPHY_MISMATCH: contact in CA, company in US; likely a same-name person at another firm. Do not use; re-research the owner."
+      ],
+      "warnings": [
+        "LinkedIn URL is a company page, not the person"
+      ],
+      "usable": false
+    },
+    {
+      "contact_id": "k-13",
+      "company_id": "h-13",
+      "title_status": "TITLE_MISMATCH",
+      "linkedin": "personal",
+      "verification": "deliverable",
+      "recommended_channel": "email",
+      "issues": [],
+      "warnings": [
+        "TITLE_MISMATCH: 'VP Operations' may not be the decision-maker (keep, review by hand)"
+      ],
+      "usable": true
+    },
+    {
+      "contact_id": "k-14",
+      "company_id": "h-14",
+      "title_status": "TITLE_MATCH",
+      "linkedin": "personal",
+      "verification": "deliverable",
+      "recommended_channel": "email",
+      "issues": [],
+      "warnings": [],
+      "usable": true
+    }
+  ],
+  "gate": {
+    "passed": true,
+    "email_eligible": 4,
+    "counts": {
+      "deliverable": 3,
+      "catchall": 1,
+      "unconfirmed": 0,
+      "undeliverable": 0,
+      "unknown": 0,
+      "missing": 0
+    },
+    "projected_bounce_rate": 0.0,
+    "max_bounce_rate": 0.05,
+    "strict": false,
+    "violations": []
+  }
+}

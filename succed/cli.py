@@ -64,6 +64,19 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("returns", help="Illustrative IRR/MOIC lever table")
     a = sub.add_parser("calibrate")
     a.add_argument("--kind", default="searcher")
+    a = sub.add_parser("cycle", help="Run one gated outreach cycle for a searcher (never sends)")
+    a.add_argument("searcher_id")
+    a.add_argument("--companies")
+    a.add_argument("--contacts")
+    a.add_argument("--copy", help="JSON list of OutreachCopy written by the outreach-writer agent")
+    a.add_argument("--as-of")
+    a.add_argument("--auto", action="store_true", help="approve spend gates only within budget caps")
+    a.add_argument("--approve", action="append", default=[], help="gate to approve, e.g. --approve G1 --approve G2")
+    a.add_argument("--letters-for", action="append", default=[], help="company ids a human selected for letters")
+    a = sub.add_parser("check-contacts", help="Route contacts and run the deliverability gate")
+    a.add_argument("--strict", action="store_true")
+    a = sub.add_parser("deal", help="Deal returns from a JSON file of Deal inputs")
+    a.add_argument("file")
     args = p.parse_args(argv)
     svc = Service(args.db)
 
@@ -89,6 +102,14 @@ def main(argv: list[str] | None = None) -> int:
         _print(svc.returns_levers())
     elif args.cmd == "calibrate":
         _print(svc.calibrate(args.kind))
+    elif args.cmd == "cycle":
+        r = svc.run_cycle(args.searcher_id, args.companies, args.contacts, args.copy, args.as_of, args.auto,
+                          {g: True for g in args.approve}, args.letters_for)
+        print(Path(r["dir"], "summary.md").read_text(encoding="utf-8"))
+    elif args.cmd == "check-contacts":
+        _print(svc.check_contacts(strict=args.strict))
+    elif args.cmd == "deal":
+        _print(svc.deal_returns(json.loads(Path(args.file).read_text())))
     return 0
 
 

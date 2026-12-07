@@ -24,3 +24,7 @@ jobs:
           python -m succed.cli demo
           python -m succed.cli match s-001 --top 3
           python -m succed.cli returns
+      - name: Proof run on hypothetical data
+        run: |
+          python scripts/run_hypothetical.py > /dev/null
+          grep -q "halted at \*\*G4\*\*" docs/proof-run/README.md

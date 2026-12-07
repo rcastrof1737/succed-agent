@@ -1,0 +1,77 @@
+{
+  "description": "An owner/CEO contact for a company. Email verification comes from an external\nverifier (e.g. Verifalia); Succed stores the verdict and enforces it, it never guesses one.",
+  "properties": {
+    "contact_id": {
+      "title": "Contact Id",
+      "type": "string"
+    },
+    "company_id": {
+      "title": "Company Id",
+      "type": "string"
+    },
+    "first_name": {
+      "title": "First Name",
+      "type": "string"
+    },
+    "last_name": {
+      "default": "",
+      "title": "Last Name",
+      "type": "string"
+    },
+    "title": {
+      "default": "",
+      "title": "Title",
+      "type": "string"
+    },
+    "email": {
+      "default": "",
+      "title": "Email",
+      "type": "string"
+    },
+    "linkedin_url": {
+      "default": "",
+      "title": "Linkedin Url",
+      "type": "string"
+    },
+    "location_country": {
+      "default": "",
+      "title": "Location Country",
+      "type": "string"
+    },
+    "source": {
+      "default": "manual",
+      "description": "provider:<name> | web | manual",
+      "title": "Source",
+      "type": "string"
+    },
+    "email_verification": {
+      "default": "",
+      "description": "Raw verifier verdict, e.g. Deliverable, ServerIsCatchAll, MailboxValidationTimeout, Undeliverable",
+      "title": "Email Verification",
+      "type": "string"
+    },
+    "recommended_channel": {
+      "default": "",
+      "description": "'' (decide from checks) | email | linkedin-only | letter-only",
+      "title": "Recommended Channel",
+      "type": "string"
+    },
+    "mailing_address": {
+      "default": "",
+      "title": "Mailing Address",
+      "type": "string"
+    },
+    "notes": {
+      "default": "",
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "contact_id",
+    "company_id",
+    "first_name"
+  ],
+  "title": "Contact",
+  "type": "object"
+}
