@@ -1,0 +1,203 @@
+{
+  "h-01": {
+    "company_id": "h-01",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-02": {
+    "company_id": "h-02",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-03": {
+    "company_id": "h-03",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-04": {
+    "company_id": "h-04",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-05": {
+    "company_id": "h-05",
+    "status": "Fail",
+    "business_fit": "yes",
+    "not_acquired": "?",
+    "no_institutional_capital": "no",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Institutional capital: parent company: Hypothetical Holdings LP; investors: hypothetical-capital-partners"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-06": {
+    "company_id": "h-06",
+    "status": "Fail",
+    "business_fit": "yes",
+    "not_acquired": "no",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Acquired (acquisition)",
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-07": {
+    "company_id": "h-07",
+    "status": "Flag",
+    "business_fit": "yes",
+    "not_acquired": "?",
+    "no_institutional_capital": "?",
+    "owner_found": "?",
+    "needs_ownership_webcheck": true,
+    "reasons": [
+      "Ownership not verified: run the ownership web check before any introduction (private_unknown is not founder-owned)",
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-08": {
+    "company_id": "h-08",
+    "status": "Fail",
+    "business_fit": "yes",
+    "not_acquired": "?",
+    "no_institutional_capital": "no",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Institutional capital: ownership_type=vc_backed; last deal: series_a; total funding US$12.0M",
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-09": {
+    "company_id": "h-09",
+    "status": "Fail",
+    "business_fit": "no",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Business fit: sector 'restaurant_qsr' is outside the thesis",
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-10": {
+    "company_id": "h-10",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-11": {
+    "company_id": "h-11",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-12": {
+    "company_id": "h-12",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-13": {
+    "company_id": "h-13",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Owner unclear: only non-owner titles found (keep, review by hand)"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-14": {
+    "company_id": "h-14",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "yes",
+    "needs_ownership_webcheck": false,
+    "reasons": [],
+    "config_version": "screening-v1.0"
+  },
+  "h-16": {
+    "company_id": "h-16",
+    "status": "Flag",
+    "business_fit": "yes",
+    "not_acquired": "?",
+    "no_institutional_capital": "?",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "Unclear funding (grant, US$0.4M): check source of capital",
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  },
+  "h-17": {
+    "company_id": "h-17",
+    "status": "Pass",
+    "business_fit": "yes",
+    "not_acquired": "yes",
+    "no_institutional_capital": "yes",
+    "owner_found": "?",
+    "needs_ownership_webcheck": false,
+    "reasons": [
+      "No owner contact yet: run find-contacts"
+    ],
+    "config_version": "screening-v1.0"
+  }
+}

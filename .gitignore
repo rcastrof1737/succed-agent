@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.pytest_cache/
+.env
+*.db
+data/private/
+data/inbox/
+.claude/settings.local.json
+runs/

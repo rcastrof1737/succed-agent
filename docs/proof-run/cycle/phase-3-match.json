@@ -1,0 +1,90 @@
+{
+  "searcher_id": "s-101",
+  "searcher_score": 78.0,
+  "introduce": [
+    {
+      "company_id": "h-01",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    },
+    {
+      "company_id": "h-02",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    },
+    {
+      "company_id": "h-03",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~6.3M"
+      ]
+    },
+    {
+      "company_id": "h-04",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    },
+    {
+      "company_id": "h-12",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    },
+    {
+      "company_id": "h-13",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    },
+    {
+      "company_id": "h-14",
+      "fit": 92.4,
+      "reasons": [
+        "sector match; geography match; EV in band; EBITDA in band",
+        "searcher strengths cover levers: ['pricing', 'sales']",
+        "syndicate 10.0M vs equity need ~8.4M"
+      ]
+    }
+  ],
+  "hold": [
+    {
+      "company_id": "h-07",
+      "why": [
+        "Screen: ownership not verified yet"
+      ]
+    },
+    {
+      "company_id": "h-16",
+      "why": [
+        "Screen: screen flagged: Unclear funding (grant, US$0.4M): check source of capital"
+      ]
+    },
+    {
+      "company_id": "h-17",
+      "why": [
+        "EC outside thesis geographies"
+      ]
+    }
+  ],
+  "gated_out_count": 6
+}

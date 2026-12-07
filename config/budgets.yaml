@@ -1,0 +1,12 @@
+# Spend caps per outreach cycle. Idea adapted from lib/budgets.py in
+# nicogoldberg1-rgb/opensourcing-release (MIT). Paid data costs real money: raise caps on purpose,
+# never just because a run halted. Under --auto a cap breach halts the cycle instead of spending.
+version: budgets-v1.0
+caps:
+  company_rows: 200              # paid company-data rows pulled per cycle (any provider)
+  contact_lookups: 50            # paid owner-contact lookups per cycle
+  email_verifications: 50        # verifier credits per cycle (one per address)
+  letters_live_usd: 0            # LIVE postage in USD. Ships at 0: physical mail is refused until a partner raises it.
+  contacts_halt_above: 100       # above this many outreach contacts, halt for a human review pass
+unit_costs_usd:
+  letter: 1.50                   # HYPOTHESIS: per-letter print + postage; replace with your vendor's price

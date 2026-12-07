@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "succed": {
+      "type": "stdio",
+      "command": "python",
+      "args": ["-m", "succed.mcp_server"],
+      "env": {}
+    }
+  }
+}

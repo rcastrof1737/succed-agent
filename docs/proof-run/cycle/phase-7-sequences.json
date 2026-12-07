@@ -1,0 +1,229 @@
+[
+  {
+    "contact_id": "k-01",
+    "channel": "email",
+    "steps": [
+      {
+        "kind": "owner_outreach",
+        "channel": "email",
+        "day": 0,
+        "body": "your service contracts\n\nHi Dana,\n\nI came across Proyecto Faro Norte while looking at maintenance businesses that run on long contracts, and three decades of contract renewals with the same clients stood out to me. I'm Demo Searcher, and with a small group of investors who back first-time CEOs I'm looking for one company to run for the long term, keeping the team and the name.\n\nI don't know if you've thought about what the next stage looks like for you. If you have, I'd value a 20-minute call to hear how you built it. If the timing is wrong, a one-line reply is plenty.\n\nBest,\nDemo Searcher"
+      },
+      {
+        "kind": "linkedin_note",
+        "channel": "linkedin",
+        "day": 1,
+        "body": "Dana, I just emailed you about Proyecto Faro Norte. Thirty years of renewals is rare; would be glad to connect."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 7,
+        "body": "Re: your service contracts\n\nOne concrete question about Proyecto Faro Norte: have you thought about what the next chapter should look like, and what role you'd want in it? If the timing is wrong, a one-line reply is plenty."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 14,
+        "body": "Keeping the same clients for three decades says a lot about how your team works.\n\nIf now isn't useful, is there someone close to the business I should speak with instead? And if you'd rather I didn't write again, just reply \"no\"."
+      },
+      {
+        "kind": "letter",
+        "channel": "letter",
+        "day": 3,
+        "body": "Dana, thirty years of renewals with the same clients is the kind of business I would like to look after."
+      }
+    ],
+    "copy_check": {
+      "contact_id": "k-01",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "email_words": 105,
+      "linkedin_chars": 111,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": null,
+    "draft_ids": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  {
+    "contact_id": "k-02",
+    "channel": "email",
+    "steps": [
+      {
+        "kind": "owner_outreach",
+        "channel": "email",
+        "day": 0,
+        "body": "su laboratorio en Valencia\n\nHola Lucía,\n\nConocí Proyecto Brisa buscando laboratorios con contratos marco de varios años, y me llamó la atención que la acreditación esté a nombre de la empresa y no de una persona. Soy Demo Searcher; junto a un grupo de inversionistas que apoya a nuevos directores generales, busco una sola empresa para dirigir a largo plazo, manteniendo el equipo y el nombre.\n\nNo sé si ha pensado en cómo quiere que sea la próxima etapa. Si es así, me encantaría una llamada de 20 minutos para entender cómo la construyó. Si prefiere que no le escriba más, basta con responder \"no\".\n\nSaludos,\nDemo Searcher"
+      },
+      {
+        "kind": "linkedin_note",
+        "channel": "linkedin",
+        "day": 1,
+        "body": "Lucía, le acabo de escribir por correo sobre Proyecto Brisa. Me encantaría conectar."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 7,
+        "body": "Re: su laboratorio en Valencia\n\nUna pregunta concreta sobre Proyecto Brisa: ¿ha pensado en cómo le gustaría que fuera la próxima etapa de la empresa, y qué rol le gustaría tener? Si no es el momento, una respuesta corta me basta."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 14,
+        "body": "Que la acreditación sea de la empresa dice mucho de cómo la ha construido.\n\nSi conversar ahora no le sirve, ¿hay otra persona en su entorno con quien debería hablar? Y si prefiere que no le escriba más, basta con responder \"no\"."
+      }
+    ],
+    "copy_check": {
+      "contact_id": "k-02",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "email_words": 104,
+      "linkedin_chars": 84,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": null,
+    "draft_ids": [
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  {
+    "contact_id": "k-03",
+    "channel": "linkedin-only",
+    "steps": [
+      {
+        "kind": "linkedin_note",
+        "channel": "linkedin",
+        "day": 0,
+        "body": "Jorge, vi que Proyecto Cordillera lleva años atendiendo a la industria en Antofagasta. Busco una empresa para dirigir a largo plazo y me gustaría conversar."
+      }
+    ],
+    "copy_check": {
+      "contact_id": "k-03",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "email_words": 0,
+      "linkedin_chars": 156,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": null,
+    "draft_ids": [
+      10
+    ]
+  },
+  {
+    "contact_id": "k-04",
+    "channel": "letter-only",
+    "steps": [
+      {
+        "kind": "letter",
+        "channel": "letter",
+        "day": 0,
+        "body": "Ray, I'm writing because Proyecto Roble has kept the same commercial HVAC clients for years, and I'm looking for one business to run for the long term."
+      }
+    ],
+    "copy_check": {
+      "contact_id": "k-04",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "email_words": 0,
+      "linkedin_chars": 0,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": null,
+    "draft_ids": [
+      11
+    ]
+  },
+  {
+    "contact_id": "k-12",
+    "blocked": "no usable channel (wrong person, unverified email, no personal LinkedIn or address)"
+  },
+  {
+    "contact_id": "k-13",
+    "channel": "email",
+    "steps": [
+      {
+        "kind": "owner_outreach",
+        "channel": "email",
+        "day": 0,
+        "body": "inspection work\n\nHi Morgan,\n\nI came across Proyecto Vela while looking at maintenance businesses that run on long contracts, and the share of repeat inspection contracts stood out to me. I'm Demo Searcher, and with a small group of investors who back first-time CEOs I'm looking for one company to run for the long term, keeping the team and the name.\n\nI don't know if you've thought about what the next stage looks like for you. If you have, I'd value a 20-minute call to hear how you built it. If the timing is wrong, a one-line reply is plenty.\n\nBest,\nDemo Searcher"
+      },
+      {
+        "kind": "linkedin_note",
+        "channel": "linkedin",
+        "day": 1,
+        "body": "Morgan, I just emailed you about Proyecto Vela; glad to connect."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 7,
+        "body": "Re: inspection work\n\nOne concrete question about Proyecto Vela: have you thought about what the next chapter should look like, and what role you'd want in it? If the timing is wrong, a one-line reply is plenty."
+      },
+      {
+        "kind": "email_followup",
+        "channel": "email",
+        "day": 14,
+        "body": "Repeat inspection work is earned one visit at a time.\n\nIf now isn't useful, is there someone close to the business I should speak with instead? And if you'd rather I didn't write again, just reply \"no\"."
+      }
+    ],
+    "copy_check": {
+      "contact_id": "k-13",
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "email_words": 101,
+      "linkedin_chars": 64,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": null,
+    "draft_ids": [
+      12,
+      13,
+      14,
+      15
+    ]
+  },
+  {
+    "contact_id": "k-14",
+    "channel": "email",
+    "steps": [],
+    "copy_check": {
+      "contact_id": "k-14",
+      "passed": false,
+      "errors": [
+        "email1_body: unexpanded placeholder '{{FirstName}}' (write the real name)",
+        "email1_body: prohibited claim 'guaranteed'",
+        "email1_body: prohibited claim 'best price'",
+        "email1_body: prohibited claim 'all cash'",
+        "email1_body: 22 words, outside the voice range 85-172",
+        "linkedin_note: 320 chars > 300"
+      ],
+      "warnings": [
+        "email1_body: filler phrase 'i hope this email finds you well'",
+        "email1_body: machine-sounding word 'leverage'",
+        "email1_body: machine-sounding word 'seamless'",
+        "email1_body: machine-sounding word 'robust'",
+        "email1_body: machine-sounding word 'innovative'"
+      ],
+      "email_words": 22,
+      "linkedin_chars": 320,
+      "config_version": "copy-v1.0"
+    },
+    "blocked": "copy failed checks"
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "enabledMcpjsonServers": [
+    "succed"
+  ],
+  "permissions": {
+    "allow": [
+      "mcp__succed__score_searcher",
+      "mcp__succed__save_thesis",
+      "mcp__succed__size_thesis",
+      "mcp__succed__import_companies",
+      "mcp__succed__upsert_company",
+      "mcp__succed__score_company",
+      "mcp__succed__score_all_companies",
+      "mcp__succed__match",
+      "mcp__succed__list_drafts",
+      "mcp__succed__draft_loi",
+      "mcp__succed__draft_ic_memo",
+      "mcp__succed__scorecard",
+      "mcp__succed__returns_levers",
+      "mcp__succed__calibrate",
+      "Bash(pytest:*)",
+      "Bash(python -m succed.cli:*)",
+      "mcp__succed__screen_company",
+      "mcp__succed__check_contacts",
+      "mcp__succed__validate_copy",
+      "mcp__succed__rank_outreach",
+      "mcp__succed__economic_ebitda",
+      "mcp__succed__deal_returns",
+      "mcp__succed__debt_capacity",
+      "mcp__succed__benchmark_multiple",
+      "mcp__succed__diligence_checklist",
+      "mcp__succed__investor_shortlist"
+    ],
+    "ask": [
+      "mcp__succed__create_draft",
+      "mcp__succed__advance_pipeline",
+      "mcp__succed__record_outcome",
+      "mcp__succed__record_partner_decision",
+      "mcp__succed__add_contacts",
+      "mcp__succed__save_voice_profile",
+      "mcp__succed__queue_sequence",
+      "mcp__succed__run_cycle"
+    ],
+    "deny": [
+      "Bash(python -m succed.cli approve:*)",
+      "Bash(succed approve:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Read(./.env)",
+      "Read(./data/private/**)",
+      "Read(./data/private/voice/**)"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+# Structural copy checks for owner outreach. Voice-neutral: the voice itself comes from the
+# searcher's own profile. Public rule list adapted from the byo-voice skill in
+# nicogoldberg1-rgb/opensourcing-release (MIT), plus Spanish equivalents.
+version: copy-v1.0
+email_words: [90, 220]             # default range; a voice profile's "Typical length" overrides it
+linkedin_max_chars: 300            # hard platform limit for connection notes
+max_em_dashes: 1
+filler_phrases:
+  - in today's landscape
+  - i hope this email finds you well
+  - i hope this finds you well
+  - i wanted to reach out
+  - as you may know
+  - at the end of the day
+  - espero que este correo le encuentre bien
+  - espero que se encuentre muy bien
+  - me pongo en contacto con usted para
+  - en el mundo actual
+ai_vocabulary: [leverage, utilize, seamless, robust, innovative, cutting-edge, unlock, elevate, delve,
+                landscape, tapestry, testament, realm, synergy, sinergia, potenciar, apalancar, disruptivo]
+prohibited_claims: [guaranteed, garantizado, garantizamos, risk-free, sin riesgo, we will pay, pagaremos,
+                    best price, mejor precio, all cash, todo en efectivo]
+negative_parallelism: ["it's not just", "it is not just", "no es solo", "no se trata solo de"]
+# HYPOTHESIS for counsel to confirm: countries where cold B2B email should carry an opt-out line.
+require_opt_out_for_countries: [ES, EU]
+opt_out_markers: [unsubscribe, opt out, opt-out, "reply \"no\"", no desea recibir, darse de baja, no volveré a escribir,
+                  no le escriba más, no le escriba mas, "responda \"no\"", "responder \"no\""]

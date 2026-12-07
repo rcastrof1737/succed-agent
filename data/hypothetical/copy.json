@@ -1,0 +1,57 @@
+[
+  {
+    "contact_id": "k-01",
+    "company_id": "h-01",
+    "language": "en",
+    "email1_subject": "your service contracts",
+    "email1_body": "Hi Dana,\n\nI came across Proyecto Faro Norte while looking at maintenance businesses that run on long contracts, and three decades of contract renewals with the same clients stood out to me. I'm Demo Searcher, and with a small group of investors who back first-time CEOs I'm looking for one company to run for the long term, keeping the team and the name.\n\nI don't know if you've thought about what the next stage looks like for you. If you have, I'd value a 20-minute call to hear how you built it. If the timing is wrong, a one-line reply is plenty.\n\nBest,\nDemo Searcher",
+    "linkedin_note": "Dana, I just emailed you about Proyecto Faro Norte. Thirty years of renewals is rare; would be glad to connect.",
+    "sign_off": "Keeping the same clients for three decades says a lot about how your team works.",
+    "letter_hook": "Dana, thirty years of renewals with the same clients is the kind of business I would like to look after.",
+    "voice_profile": "s-101"
+  },
+  {
+    "contact_id": "k-02",
+    "company_id": "h-02",
+    "language": "es",
+    "email1_subject": "su laboratorio en Valencia",
+    "email1_body": "Hola Lucía,\n\nConocí Proyecto Brisa buscando laboratorios con contratos marco de varios años, y me llamó la atención que la acreditación esté a nombre de la empresa y no de una persona. Soy Demo Searcher; junto a un grupo de inversionistas que apoya a nuevos directores generales, busco una sola empresa para dirigir a largo plazo, manteniendo el equipo y el nombre.\n\nNo sé si ha pensado en cómo quiere que sea la próxima etapa. Si es así, me encantaría una llamada de 20 minutos para entender cómo la construyó. Si prefiere que no le escriba más, basta con responder \"no\".\n\nSaludos,\nDemo Searcher",
+    "linkedin_note": "Lucía, le acabo de escribir por correo sobre Proyecto Brisa. Me encantaría conectar.",
+    "sign_off": "Que la acreditación sea de la empresa dice mucho de cómo la ha construido.",
+    "voice_profile": "s-101"
+  },
+  {
+    "contact_id": "k-03",
+    "company_id": "h-03",
+    "language": "es",
+    "linkedin_note": "Jorge, vi que Proyecto Cordillera lleva años atendiendo a la industria en Antofagasta. Busco una empresa para dirigir a largo plazo y me gustaría conversar.",
+    "voice_profile": "s-101"
+  },
+  {
+    "contact_id": "k-04",
+    "company_id": "h-04",
+    "language": "en",
+    "letter_hook": "Ray, I'm writing because Proyecto Roble has kept the same commercial HVAC clients for years, and I'm looking for one business to run for the long term.",
+    "voice_profile": "s-101"
+  },
+  {
+    "contact_id": "k-13",
+    "company_id": "h-13",
+    "language": "en",
+    "email1_subject": "inspection work",
+    "email1_body": "Hi Morgan,\n\nI came across Proyecto Vela while looking at maintenance businesses that run on long contracts, and the share of repeat inspection contracts stood out to me. I'm Demo Searcher, and with a small group of investors who back first-time CEOs I'm looking for one company to run for the long term, keeping the team and the name.\n\nI don't know if you've thought about what the next stage looks like for you. If you have, I'd value a 20-minute call to hear how you built it. If the timing is wrong, a one-line reply is plenty.\n\nBest,\nDemo Searcher",
+    "linkedin_note": "Morgan, I just emailed you about Proyecto Vela; glad to connect.",
+    "sign_off": "Repeat inspection work is earned one visit at a time.",
+    "voice_profile": "s-101"
+  },
+  {
+    "contact_id": "k-14",
+    "company_id": "h-14",
+    "language": "en",
+    "email1_subject": "quick question",
+    "email1_body": "Hi {{FirstName}},\n\nI hope this email finds you well. We leverage innovative, seamless and robust solutions. Guaranteed best price, all cash.\n\nBest",
+    "linkedin_note": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "sign_off": "Great company.",
+    "voice_profile": "s-101"
+  }
+]

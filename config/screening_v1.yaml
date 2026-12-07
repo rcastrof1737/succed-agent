@@ -1,0 +1,23 @@
+# Screening rules v1: the pass/fail gate that runs BEFORE scoring and matching.
+# Adapted from the screen-companies skill in nicogoldberg1-rgb/opensourcing-release (MIT).
+# Four criteria: business fit, not acquired, no institutional capital, owner findable.
+version: screening-v1.0
+
+# Deal types that mean the company has taken institutional capital.
+institutional_deal_types: [seed, series_a, series_b, series_c, series_d, series_e, growth, debt, ipo,
+                           post_ipo, secondary, private_equity, buyout, recapitalization]
+acquisition_deal_types: [acquisition, merger, majority_sale]
+# Funding with an unclear source (grants, friends and family) is a Flag, not a Fail.
+unclear_deal_types: [undefined_funding, grant, angel]
+institutional_ownership_types: [pe_backed, vc_backed, public, subsidiary]
+
+# Sources whose "founder-owned" signal over-reports (they miss private M&A and PE roll-ups).
+# Companies from these sources need ownership_verified == true before they can be introduced.
+# In practice every source except a verified registry extract or the owner themselves.
+ownership_webcheck_required_for_sources: [off_market_agent, registry, web, manual, partner, udu, inven]
+# ownership_type "private_unknown" means "unknown", never "founder-owned".
+unknown_ownership_types: [private_unknown, unknown, ""]
+
+owner_titles: [ceo, chief executive, founder, co-founder, cofounder, owner, president, managing director,
+               gerente general, dueño, dueña, fundador, fundadora, presidente, director general, socio fundador]
+ambiguous_titles: [partner, principal, socio, director, chairman, presidente del directorio]

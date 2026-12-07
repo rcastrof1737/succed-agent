@@ -1,0 +1,41 @@
+{
+  "reported_ebitda": 2.6,
+  "operator_salary_usd_m": 0.25,
+  "add_backs": [
+    {
+      "label": "Owner salary above market",
+      "amount_usd_m": 0.35,
+      "category": "owner_comp",
+      "evidence": "P&L 2025 p.4"
+    },
+    {
+      "label": "Owner's personal vehicle",
+      "amount_usd_m": 0.04,
+      "category": "personal_expense",
+      "evidence": "GL detail p.11"
+    },
+    {
+      "label": "One-time legal settlement",
+      "amount_usd_m": 0.12,
+      "category": "one_off",
+      "evidence": "Note 9, p.14"
+    },
+    {
+      "label": "'Non-recurring' recruiting costs",
+      "amount_usd_m": 0.09,
+      "category": "recurring_one_off",
+      "evidence": "CIM p.22"
+    },
+    {
+      "label": "Run-rate pricing uplift",
+      "amount_usd_m": 0.2,
+      "category": "run_rate_synergy",
+      "evidence": "CIM p.23"
+    },
+    {
+      "label": "Consulting fees (no invoice)",
+      "amount_usd_m": 0.06,
+      "category": "other"
+    }
+  ]
+}

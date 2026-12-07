@@ -1,0 +1,121 @@
+{
+  "investor_id": "altos-andes",
+  "funded_on": "2026-06-01",
+  "assessment": {
+    "searcher_id": "s-101",
+    "name": "Demo Searcher (hypothetical)",
+    "ratings": {
+      "operator_capability": {
+        "rating": 4,
+        "evidence": [
+          {
+            "text": "Ran a 90-person services P&L for four years",
+            "source": "cv"
+          }
+        ]
+      },
+      "search_readiness": {
+        "rating": 4,
+        "evidence": [
+          {
+            "text": "ETA course; weekly plan of 40 owner calls",
+            "source": "thesis"
+          }
+        ]
+      },
+      "thesis_quality": {
+        "rating": 4,
+        "evidence": [
+          {
+            "text": "Contracted B2B services and testing labs, US/Spain/Chile",
+            "source": "thesis"
+          }
+        ]
+      },
+      "thesis_founder_fit": {
+        "rating": 4,
+        "evidence": [
+          {
+            "text": "Eight years selling maintenance contracts",
+            "source": "cv"
+          }
+        ]
+      },
+      "coachability_judgment": {
+        "rating": 3.5,
+        "evidence": [
+          {
+            "text": "Revised valuation view after case feedback",
+            "source": "case"
+          }
+        ]
+      },
+      "network_origination": {
+        "rating": 3.5,
+        "evidence": [
+          {
+            "text": "Two broker relationships in target states",
+            "source": "reference:broker"
+          }
+        ]
+      },
+      "commitment_structure": {
+        "rating": 4,
+        "evidence": [
+          {
+            "text": "Full-time, 30 months of runway",
+            "source": "interview"
+          }
+        ]
+      }
+    },
+    "facts": {
+      "etas_training": true,
+      "full_time": true,
+      "personal_runway_months": 30,
+      "addressable_universe": 1800,
+      "strengths": [
+        "sales",
+        "ops",
+        "pricing"
+      ],
+      "geographies": [
+        "US",
+        "ES",
+        "CL"
+      ]
+    },
+    "syndicate_capacity_usd_m": 10.0
+  },
+  "thesis": {
+    "thesis_id": "t-101",
+    "searcher_id": "s-101",
+    "sectors": [
+      "b2b_services",
+      "testing_inspection"
+    ],
+    "geographies": [
+      "US",
+      "ES",
+      "CL"
+    ],
+    "ev_usd_m": [
+      10,
+      30
+    ],
+    "ebitda_usd_m": [
+      1.5,
+      5.0
+    ],
+    "business_models": [
+      "b2b_services",
+      "testing_inspection"
+    ],
+    "keywords": [
+      "contracts",
+      "maintenance",
+      "testing"
+    ],
+    "text": "Contracted B2B services and testing laboratories in the US, Spain and Chile."
+  }
+}
